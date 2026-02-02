@@ -102,9 +102,19 @@ while True:
         print(f"[{agora.strftime('%H:%M:%S')}] Analisando mercado...")
         
         try:
-            # Busca dados do Yahoo Finance
-            ticker = SIMBOLO + ".SA" if ".SA" not in SIMBOLO else SIMBOLO
+            # Lógica inteligente para o Ticker
+            if SIMBOLO.upper() == "PBR":
+                ticker = "PBR"  # Mercado Americano (NYSE)
+            else:
+                # Se não for PBR e não tiver .SA, ele adiciona (Mercado Brasileiro)
+                ticker = SIMBOLO + ".SA" if ".SA" not in SIMBOLO.upper() else SIMBOLO
+            
+            print(f"[{agora.strftime('%H:%M:%S')}] Baixando dados de: {ticker}...")
             df = yf.download(ticker, period="60d", interval="1d", progress=False)
+             #try:
+            # Busca dados do Yahoo Finance
+            #ticker = SIMBOLO + ".SA" if ".SA" not in SIMBOLO else SIMBOLO
+            #df = yf.download(ticker, period="60d", interval="1d", progress=False)
             
             if isinstance(df.columns, pd.MultiIndex):
                 df.columns = df.columns.get_level_values(0)
