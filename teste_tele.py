@@ -1,9 +1,5 @@
 import requests
 
-# COLOQUE SEUS DADOS AQUI
-TOKEN = "8594629402:AAGOAwRvLwrxFEa_d9KQR0VKa6iwE3evhrc"
-ID = "1753316495"
-
 url = f"https://api.telegram.org/bot{TOKEN}/sendMessage?chat_id={ID}&text=Teste de Conexão!"
 
 print("Tentando enviar mensagem...")
